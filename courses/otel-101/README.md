@@ -6,6 +6,7 @@ Course count is not fixed. A page here may move later.
 - [agent-beats.md](agent-beats.md) — stated strengths and limits
 - [collector.md](collector.md) — stated strengths and limits
 - [overlap.md](overlap.md) — our comparison of those quotes, not a primary verdict
+- [syslog-same-job.md](syslog-same-job.md) — four configs for one syslog job, copied from the pages that show them
 
 Findings:
 
