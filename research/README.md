@@ -12,3 +12,5 @@ Copies of Atlas Findings. The Atlas doc is the source of truth. Do not edit thes
 - [findings-2026-12-08-otel-101-processors](findings-2026-12-08-otel-101-processors.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-processors
 - [findings-2026-12-08-otel-exporters](findings-2026-12-08-otel-exporters.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-exporters
 - [findings-2026-12-08-otel-101-connectors](findings-2026-12-08-otel-101-connectors.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-connectors
+- [findings-2026-12-08-otel-101-qsetF-processors-full](findings-2026-12-08-otel-101-qsetF-processors-full.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-qsetF-processors-full
+- [findings-2026-12-08-otel-101-qset-g-catalog](findings-2026-12-08-otel-101-qset-g-catalog.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-qset-g-catalog
