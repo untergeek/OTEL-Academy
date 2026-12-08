@@ -8,6 +8,7 @@ Sources:
 
 - [Logstash syslog input](https://viewer.untergeek.net/?id=findings-2026-12-08-syslog-rfc-logstash)
 - [Beats, Agent, and Collector](https://viewer.untergeek.net/?id=findings-2026-12-08-syslog-beats-agent-collector)
+- [Logstash source host](https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-syslog-source-host)
 
 ## The job
 
@@ -22,7 +23,7 @@ The RFC 3164 text itself is not quoted here, so this table is only the field nam
 | Field the pages name | Logstash syslog input | Beats syslog processor example | Collector parser example |
 | --- | --- | --- | --- |
 | timestamp | `timestamp`. The date must be RFC 3164 style or ISO 8601. | `@timestamp` | `timestamp` |
-| host | not listed | `log.syslog.hostname` | `hostname` |
+| host | Peer IP in `host` when ECS is off, or `[host][ip]` when ECS is on. Not a resolved name. Not named on the syslog plugin page. | `log.syslog.hostname` | `hostname` |
 | application | not listed | `log.syslog.appname` | `appname` |
 | message | the raw field defaults to `message` | `message` | `message` |
 | priority | `priority`, or `[log][syslog][priority]` when ECS compatibility is on | `log.syslog.priority` | `priority` |
@@ -34,6 +35,8 @@ The Collector worked example is a BSD-style line, `<34>Jan 12 06:30:00 1.2.3.4 a
 Plugin v3.7.1, released 2025-03-04. The page says the input starts listeners on both TCP and UDP. Port default is 514. There is no TCP-or-UDP switch.
 
 The default grok pattern is `<%{POSINT:priority}>%{SYSLOGLINE}`. The page says that default should parse lines that are fully compliant with RFC 3164. It must produce a `timestamp` field.
+
+The source host is not on that page. Plugin v3.7.1 sets it from the socket peer address, and turns reverse lookup off. ECS off writes `host`. ECS on writes `[host][ip]`. The value is the peer IP. The plugin does not use the TCP input, so that input's source-name field does not apply.
 
 Copied from the Elasticsearch output page (plugin v12.1.6, released 2026-07-06). `hostname` is the page's placeholder, not a host we chose. The page's basic example shows no user, password, or API key.
 
