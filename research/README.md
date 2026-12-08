@@ -27,3 +27,4 @@ Copies of Atlas Findings. The Atlas doc is the source of truth. Do not edit thes
 - [findings-2026-12-08-logstash-jdbc-static](findings-2026-12-08-logstash-jdbc-static.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-jdbc-static
 - [findings-2026-12-08-syslog-rfc-logstash](findings-2026-12-08-syslog-rfc-logstash.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-syslog-rfc-logstash
 - [findings-2026-12-08-syslog-beats-agent-collector](findings-2026-12-08-syslog-beats-agent-collector.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-syslog-beats-agent-collector
+- [findings-2026-12-08-logstash-syslog-source-host](findings-2026-12-08-logstash-syslog-source-host.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-syslog-source-host
