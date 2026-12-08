@@ -22,3 +22,5 @@ Copies of Atlas Findings. The Atlas doc is the source of truth. Do not edit thes
 - [findings-2026-12-08-otel-101-strengths-collector](findings-2026-12-08-otel-101-strengths-collector.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-collector
 - [findings-2026-12-08-beats-agent-processing-logstash-ingest](findings-2026-12-08-beats-agent-processing-logstash-ingest.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-beats-agent-processing-logstash-ingest
 - [findings-2026-12-08-logstash-persistent-queues-conditionals](findings-2026-12-08-logstash-persistent-queues-conditionals.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-persistent-queues-conditionals
+- [findings-2026-12-08-otel-101-enrich-processor-sources](findings-2026-12-08-otel-101-enrich-processor-sources.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-enrich-processor-sources
+- [findings-2026-12-08-logstash-filter-enrichment-lookups](findings-2026-12-08-logstash-filter-enrichment-lookups.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-filter-enrichment-lookups
