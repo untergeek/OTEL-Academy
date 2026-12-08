@@ -20,3 +20,4 @@ Copies of Atlas Findings. The Atlas doc is the source of truth. Do not edit thes
 - [findings-2026-12-08-otel-101-logstash-strengths](findings-2026-12-08-otel-101-logstash-strengths.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-logstash-strengths
 - [findings-2026-12-08-otel-101-strengths-agent-beats](findings-2026-12-08-otel-101-strengths-agent-beats.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-agent-beats
 - [findings-2026-12-08-otel-101-strengths-collector](findings-2026-12-08-otel-101-strengths-collector.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-collector
+- [findings-2026-12-08-beats-agent-processing-logstash-ingest](findings-2026-12-08-beats-agent-processing-logstash-ingest.md) — https://viewer.untergeek.net/?id=findings-2026-12-08-beats-agent-processing-logstash-ingest

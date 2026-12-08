@@ -7,6 +7,7 @@ Sources:
 - [Logstash](https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-logstash-strengths)
 - [Agent and Beats](https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-agent-beats)
 - [Collector](https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-collector)
+- [Ingest pipelines and elastic_integration](https://viewer.untergeek.net/?id=findings-2026-12-08-beats-agent-processing-logstash-ingest)
 
 ## Overlapping strengths
 
@@ -14,7 +15,7 @@ Sources:
 | --- | --- | --- | --- |
 | Move data toward a backend | Unifies sources and normalizes into destinations of your choice. | Beats ship to Elasticsearch or Logstash. Agent enrolls many hosts under one policy. | Receives, processes, and exports to one or more backends. |
 | One deployable unit | One engine, plugin pipeline. | One Agent binary meant to cover several Beats. | One binary, agent or gateway. |
-| Transform in the path | Filters, including grok, mutate, drop, geoip. | Processors at integration level. More muscle means forward to Logstash. | Processors transform, filter, and enrich. Recommended next to the service for retry, batch, and sensitive-data filtering. |
+| Transform in the path | Filters, including grok, mutate, drop, geoip. The `elastic_integration` filter can load an ingest pipeline definition from Elasticsearch and run that pipeline inside Logstash. Only a pipeline wholly made of the supported processor subset. Requires an Elastic Enterprise subscription. | Shipper processors parse at the source. Ingest pipelines parse and enrich after the shipper, before indexing, so the host does not pay that cost. Fleet integrations ship with default ingest pipelines. Shipper processors run before ingest pipelines. | Processors transform, filter, and enrich. A statement can be gated by a condition. That is not a full if/else path. |
 
 ## Overlapping limits
 
