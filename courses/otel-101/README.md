@@ -7,6 +7,7 @@ Course count is not fixed. A page here may move later.
 - [collector.md](collector.md) — stated strengths and limits
 - [overlap.md](overlap.md) — our comparison of those quotes, not a primary verdict
 - [syslog-same-job.md](syslog-same-job.md) — four configs for one syslog job, copied from the pages that show them
+- [custom-line.md](custom-line.md) — one made-up line, split with a user pattern, not a built-in codec
 
 Findings:
 
