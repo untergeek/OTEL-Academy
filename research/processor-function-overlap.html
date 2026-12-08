@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Function overlap</title>
+<style>
+  body { color: var(--foreground, #1c1917); background: #f7f4ef; }
+  h1 { font-size: 1.3rem; font-weight: 560; letter-spacing: -0.02em; margin: 0 0 0.35rem; max-width: 40rem; }
+  .lede, .note { max-width: 44rem; color: var(--muted-foreground, #57534e); margin: 0 0 0.85rem; line-height: 1.45; }
+  svg { width: min(100%, 520px); height: auto; display: block; }
+  .ring { fill: var(--accent, #9a3412); fill-opacity: 0.14; stroke: var(--accent, #9a3412); stroke-width: 2; }
+  .ring.b { fill: #44403c; fill-opacity: 0.07; stroke: #44403c; }
+  .ring.c { fill: #78716c; fill-opacity: 0.12; stroke: #78716c; }
+  .cap { font-size: 14px; font-weight: 600; fill: var(--foreground, #1c1917); }
+  table { border-collapse: collapse; width: min(100%, 720px); margin-top: 0.4rem; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.7rem 0.45rem 0; border-bottom: 1px solid var(--border, #d6d3d1); }
+  th { font-weight: 600; width: 12rem; }
+  code { font-size: 0.88em; }
+  .src { color: var(--muted-foreground, #57534e); font-size: 0.85rem; margin-top: 0.8rem; }
+  a { color: var(--accent, #9a3412); }
+</style>
+</head>
+<body>
+  <h1>Same job, different name. Grok is not the name on the Collector page.</h1>
+  <p class="lede">Proposed from quoted operations, not from matching titles. Circles are outlines only. The words are in the table, not inside the rings.</p>
+  <svg viewBox="0 0 520 280" role="img" aria-label="Three outlined circles labeled Logstash, Beats, and Collector. No text inside the rings.">
+    <circle class="ring" cx="175" cy="120" r="88"/>
+    <circle class="ring b" cx="305" cy="120" r="88"/>
+    <circle class="ring c" cx="240" cy="185" r="88"/>
+    <text class="cap" x="70" y="28">Logstash</text>
+    <text class="cap" x="330" y="28">Beats</text>
+    <text class="cap" x="200" y="278">Collector</text>
+  </svg>
+  <table>
+    <tr><th>Parse a log line with a pattern</th><td>Logstash <code>grok</code> parses unstructured event data into fields. Logs Transform's own example is <code>regex_parser</code>: it parses a string field with a regular expression. Attributes <code>extract</code> does the same with a regex rule. The v0.166.0 operator docs do not name grok or dissect.</td></tr>
+    <tr><th>Parse JSON, CSV, key-value</th><td>Logstash <code>json</code>, <code>csv</code>, <code>kv</code>. Beats <code>decode_json_fields</code>, <code>decode_csv_fields</code>. Logs Transform operators: <code>json_parser</code>, <code>csv_parser</code>, <code>key_value_parser</code>. Transform's examples also call <code>ParseJSON</code>.</td></tr>
+    <tr><th>Change or drop fields</th><td>Logstash <code>mutate</code>. Beats <code>add_fields</code>, <code>rename</code>, <code>replace</code>, <code>drop_fields</code>. Attributes actions: insert, update, upsert, delete, hash, extract, convert. Stanza operators on the same list: add, copy, move, remove, retain.</td></tr>
+    <tr><th>Drop the event</th><td>Logstash <code>drop</code>. Beats <code>drop_event</code>. Filter processor drops the item when any condition matches. Stanza also has a <code>filter</code> operator.</td></tr>
+    <tr><th>IP geography</th><td>Logstash <code>geoip</code> adds geographical information about an IP. <code>geoipprocessor</code> appends the same kind of location attributes. No Beat processor in the catalog says that.</td></tr>
+    <tr><th>Not this overlap</th><td>Dissect is named for Logstash and Beats. It is not named in the Logs Transform operator directory. XML is the same gap. Batch, memory limiter, and tail sampling stay Collector-only.</td></tr>
+  </table>
+  <p class="note">This is our reading of the quotes. No primary says regex_parser replaces grok. Config patterns were not lined up field by field.</p>
+  <p class="src">Quotes: <a href="https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-qsetH-logs-transform-operators">findings-2026-12-08-otel-101-qsetH-logs-transform-operators</a> and <a href="https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-qsetI-operations">findings-2026-12-08-otel-101-qsetI-operations</a>.</p>
+</body>
+</html>
