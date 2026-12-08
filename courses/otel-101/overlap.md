@@ -8,6 +8,7 @@ Sources:
 - [Agent and Beats](https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-agent-beats)
 - [Collector](https://viewer.untergeek.net/?id=findings-2026-12-08-otel-101-strengths-collector)
 - [Ingest pipelines and elastic_integration](https://viewer.untergeek.net/?id=findings-2026-12-08-beats-agent-processing-logstash-ingest)
+- [Logstash queues and conditionals](https://viewer.untergeek.net/?id=findings-2026-12-08-logstash-persistent-queues-conditionals)
 
 ## Overlapping strengths
 
@@ -21,8 +22,8 @@ Sources:
 
 | Pressure | Logstash | Agent / Beats | Collector |
 | --- | --- | --- | --- |
-| Load sheds data | HTTP input blocks or returns 429 when the queue is busy. Multiline codec can exhaust memory. | No end-user disk queue. Spooling to local disk is under consideration, not shipped. | After the retry window (default 5 minutes) the oldest queued data is dropped. In-memory queue is lost on crash. |
-| Parsing is picky | Grok only converts `int` and `float`. Dissect does not modify the event if a key is missing. Multiline on the Beats input prevents startup. | Multiline must be handled in Filebeat before Logstash. | Logs Transform, which holds `regex_parser`, is experimental and not in the contrib distribution. The word grok is not on that operator list. |
+| Load sheds data | Persistent queues are off by default (`queue.type: memory`). When set to `persisted`, the in-flight queue is stored on disk. Inputs without an acknowledgement are not protected. A crash before the checkpoint, or a disk failure, can still lose data. | Beats can spool to local disk. Elastic Agent cannot. An end user also cannot configure the Agent's internal disk queue. | Persistent queue is off unless `storage` is set. When set, there is no in-memory queue. A WAL still loses data if the disk fails. The default path is in-memory, and a crash then loses that queue. |
+| Parsing is picky | Grok only converts `int` and `float`. Dissect does not modify the event if a key is missing. Conditionals support `if`, `else if`, and `else`, and can be nested, so a later branch can run on field values. An expression that errors stops processing. The conditionals page does not say an `else` catches a filter failure. | Multiline must be handled in Filebeat before Logstash. | Logs Transform, which holds `regex_parser`, is experimental and not in the contrib distribution. The word grok is not on that operator list. A Transform statement can be gated by a condition. That is not a full if/else path. |
 | Shape of the data is your job | Elasticsearch output cannot reshape events into ECS. | Beat receivers emit ECS, not OTLP. Many dashboards expect ECS. | Attributes processor does not rename spans. OTel-native data skips curated ingest pipelines. |
 | Not a full substitute | Java 21 required. OTLP self-monitoring is Preview and off by default. | Feature gaps remain. If the fit check fails, keep Beats. No managed tail-based sampling on the Elastic OpenTelemetry path. | Status is mixed. Not endorsed as a store. Third-party distributions are not validated. |
 

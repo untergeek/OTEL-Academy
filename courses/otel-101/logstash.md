@@ -12,7 +12,9 @@ The How Logstash Works page names grok as the best way in Logstash to parse unst
 
 ## Stated limits
 
-- Logstash requires Java 21. From 9.4.0, JDK 17 is not supported.
+- It requires Java 21. From 9.4.0, JDK 17 is not supported.
+- Persistent queues are off by default (`queue.type: memory`). Set `persisted` to store the in-flight queue on disk. Inputs that cannot acknowledge receipt are not protected. A crash before the checkpoint, or a disk failure, can still lose data.
+- Conditionals support `if`, `else if`, and `else`, and can be nested. An expression that errors stops event processing. The page does not say an `else` catches a filter failure.
 - Exporting Logstash's own runtime metrics over OTLP is Preview since 9.5, and `otel.metrics.enabled` defaults to false.
 - The Elasticsearch output cannot reshape events into ECS. You populate ECS fields in the pipeline. If `ilm_enabled` is true, `ilm_rollover_alias` does not support dynamic variable substitution. Mapping errors can lead to data loss.
 - Authentication failure halts the pipeline. TLS must be enabled to talk to a secured Elasticsearch cluster.
